@@ -66,7 +66,7 @@ body {
 }
 
 main {
-    max-width: 600px;
+    max-width: 720px;
     margin: 0 auto;
     padding: 80px 24px 48px;
 }
@@ -95,6 +95,7 @@ main {
 }
 
 .projects h2,
+.blog h2,
 .contact h2 {
     font-size: 0.85rem;
     font-weight: 500;
@@ -134,6 +135,49 @@ main {
 .projects .desc {
     color: var(--muted);
     font-size: 0.9rem;
+}
+
+/* Blog */
+.blog {
+    margin-bottom: 64px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.blog-card {
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.blog-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--border);
+    border-radius: var(--radius);
+    transition: opacity 0.15s;
+}
+
+.blog-card:hover .blog-thumb {
+    opacity: 0.75;
+}
+
+.blog-card h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* Contact */
