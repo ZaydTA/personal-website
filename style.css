@@ -1,0 +1,227 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #e0e0e0;
+    --bg: #fafafa;
+    --accent: #111;
+    --input-bg: #fff;
+    --radius: 6px;
+}
+
+[data-theme="dark"] {
+    --text: #e8e8e8;
+    --muted: #999;
+    --border: #2a2a2a;
+    --bg: #111;
+    --accent: #e8e8e8;
+    --input-bg: #1a1a1a;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, border-color 0.3s;
+    z-index: 100;
+}
+
+.theme-toggle::after {
+    content: "\263E";
+}
+
+[data-theme="dark"] .theme-toggle::after {
+    content: "\2600";
+}
+
+.theme-toggle:hover {
+    border-color: var(--muted);
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 80px 24px 48px;
+}
+
+/* Hero */
+.hero {
+    margin-bottom: 64px;
+}
+
+.hero h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.bio {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+}
+
+/* Projects */
+.projects {
+    margin-bottom: 64px;
+}
+
+.projects h2,
+.contact h2 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.projects ul {
+    list-style: none;
+}
+
+.projects li {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.projects li:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.projects a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.projects a:hover {
+    text-decoration: underline;
+}
+
+.projects .desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Contact */
+.contact {
+    margin-bottom: 64px;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.15s;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#contact-form textarea {
+    resize: vertical;
+}
+
+#contact-form button {
+    align-self: flex-start;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+#contact-form button:hover {
+    opacity: 0.85;
+}
+
+.form-status {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Footer */
+footer {
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+}
+
+.links {
+    display: flex;
+    gap: 24px;
+}
+
+.links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.links a:hover {
+    color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    main {
+        padding: 48px 20px 32px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+}
