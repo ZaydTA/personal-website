@@ -14,18 +14,28 @@ toggle.addEventListener("click", () => {
 const form = document.getElementById("contact-form");
 const status = document.getElementById("form-status");
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const data = new FormData(form);
-    const name = data.get("name");
-    const email = data.get("email");
-    const message = data.get("message");
+    const body = {
+        name: data.get("name"),
+        email: data.get("email"),
+        message: data.get("message"),
+    };
 
-    // Replace this with your actual form endpoint (Formspree, Netlify Forms, etc.)
-    // Example with Formspree: fetch("https://formspree.io/f/YOUR_ID", { ... })
-
-    status.hidden = false;
-    status.textContent = `Thanks, ${name}! Your message has been received.`;
-    form.reset();
+    try {
+        const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        });
+        const result = await res.json();
+        status.hidden = false;
+        status.textContent = result.message;
+        form.reset();
+    } catch {
+        status.hidden = false;
+        status.textContent = "Something went wrong. Please try again.";
+    }
 });
